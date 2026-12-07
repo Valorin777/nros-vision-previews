@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#161616">
+  <title>NROS Vision / Рабочие области</title>
+  <link rel="icon" href="assets/vision.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .chooser {width:min(1200px,100%);margin-inline:auto;padding:clamp(22px,6vw,76px)}
+    .chooser-head {display:flex;align-items:center;gap:12px;padding-block-end:20px;border-bottom:1px solid var(--line);font-size:15px}
+    .chooser-body {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:32px;gap:clamp(20px,4vw,48px);align-items:start}
+    .chooser h1 {font-size:clamp(25px,3vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.13}
+    .chooser p {margin-top:9px;color:var(--muted);max-width:45ch}
+    .chooser ul {display:grid;gap:0;list-style:none;margin:23px 0 0;padding:0;border-top:1px solid var(--line)}
+    .chooser a {display:grid;grid-template-columns:minmax(92px,.36fr) minmax(0,1fr) 16px;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}
+    .chooser a:hover {background:var(--elevated)}
+    .chooser a strong {font-weight:600}
+    .chooser a small {font-size:12px;color:var(--muted)}
+    .chooser a svg {color:var(--accent);width:14px;height:14px}
+    .chooser figure {margin:0;border:1px solid var(--line);background:var(--surface)}
+    .chooser img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    .chooser figcaption {padding:10px 12px;color:var(--muted);font-size:11px}
+    @media(max-width:740px) {.chooser-body {grid-template-columns:minmax(0,1fr)}.chooser figure {order:2}.chooser-head {padding-block-end:16px}}
+  </style>
+</head>
+<body>
+  <main class="chooser">
+    <header class="chooser-head"><img src="assets/vision.svg" alt="" width="26" height="26"><strong>NROS Vision</strong></header>
+    <div class="chooser-body">
+      <section aria-labelledby="choice-title">
+        <h1 id="choice-title">Рабочие области</h1>
+        <p>Пять вариантов одного интерфейса компьютерного зрения на общем демонстрационном кадре.</p>
+        <ul>
+          <li><a href="control/"><strong>Control</strong><small>Кадр, объекты и журнал</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a></li>
+          <li><a href="panorama/"><strong>Panorama</strong><small>Мониторинг с акцентом на кадр</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a></li>
+          <li><a href="precision/"><strong>Precision</strong><small>Светлый редактор разметки</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a></li>
+          <li><a href="review/"><strong>Review</strong><small>Разбор кадра и событий</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a></li>
+          <li><a href="trace/"><strong>Trace</strong><small>Хронология сбоку, детали под кадром</small><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor"/></svg></a></li>
+        </ul>
+      </section>
+      <figure><img src="assets/line-04.jpg" alt="Синтетический кадр упаковочной линии" width="1672" height="941"><figcaption class="mono">CAM-04 / Демо-кадр</figcaption></figure>
+    </div>
+  </main>
+</body>
+</html>

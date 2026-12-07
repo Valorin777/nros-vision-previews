@@ -1,0 +1,183 @@
+/* Precision keeps the inspection surface beside the editing stage and the substrate visible. */
+body[data-variant="precision"] {
+  color-scheme: light;
+  --bg: #edf0f4;
+  --surface: #f8fafc;
+  --elevated: #e4e9f1;
+  --line: #c4cfdd;
+  --soft-line: #d6dee9;
+  --text: #182538;
+  --muted: #506177;
+  --accent: #214cca;
+  --accent-text: #fff;
+  --accent-soft: #dce5fc;
+  --well: #17212f;
+  --good: #0b6853;
+  --warn: #875000;
+  --bad: #9d2922;
+  --rail-w: 54px;
+  --inspector-w: 304px;
+  --journal-h: clamp(162px, 19.5vh, 218px);
+  --header-h: 52px;
+}
+
+[data-variant="precision"] .topbar {
+  background: #f8fafc;
+  border-block-end: 1px solid #b1bfd0;
+}
+
+[data-variant="precision"] .brand {
+  color: #152942;
+  letter-spacing: -.03em;
+}
+
+[data-variant="precision"] .top-source {
+  background: #eaf0f8;
+  border: 1px solid #c8d4e5;
+  border-radius: 2px;
+}
+
+[data-variant="precision"] .rail {
+  background: #e8edf4;
+}
+
+[data-variant="precision"] .rail-button[aria-current]:not([aria-current="false"]),
+[data-variant="precision"] .rail-button[aria-pressed="true"],
+[data-variant="precision"] .rail-button.active {
+  color: #153da1;
+  background: #d8e3fc;
+  box-shadow: inset 3px 0 #244fc8;
+}
+
+[data-variant="precision"] .stage {
+  background: #f0f3f8;
+}
+
+[data-variant="precision"] .stage-head {
+  padding-inline: clamp(14px, 1.9vw, 30px);
+  padding-block: 10px 9px;
+  background: #f3f6fa;
+}
+
+[data-variant="precision"] .stage-head :is(h1, h2) {
+  font-size: clamp(22px, 1.7vw, 30px);
+  letter-spacing: -.04em;
+}
+
+[data-variant="precision"] .metrics {
+  min-height: 40px;
+  padding-inline: clamp(14px, 1.9vw, 30px);
+  background: #e6ecf5;
+  border-block-end: 1px solid #becbdb;
+}
+
+[data-variant="precision"] .viewport-shell {
+  color: #e6edf7;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px #344257;
+  --text: #e6edf7;
+  --muted: #acbbcd;
+  --elevated: #263445;
+  --line: #4b5c72;
+  --soft-line: #3a4b60;
+  --accent: #a4baff;
+  --accent-text: #161f31;
+  --accent-soft: #354c7e;
+}
+
+[data-variant="precision"] .viewport-badges > *,
+[data-variant="precision"] .viewport-coordinates,
+[data-variant="precision"] .viewport-key {
+  background: #1b283b;
+  border-color: #516681;
+  color: #e6edf7;
+}
+
+[data-variant="precision"] .transport {
+  background: #f7f9fc;
+  border-block-start-color: #adbcd0;
+}
+
+[data-variant="precision"] .inspector {
+  background: #f9fbfd;
+}
+
+[data-variant="precision"] .inspector-head {
+  background: #eef2f8;
+  border-block-end: 1px solid #c9d4e2;
+}
+
+[data-variant="precision"] .inspector-tabs button[aria-selected="true"],
+[data-variant="precision"] .inspector-tabs button[aria-pressed="true"],
+[data-variant="precision"] .inspector-tabs button.active {
+  color: var(--accent);
+  background: #ebf0fc;
+}
+
+[data-variant="precision"] .journal {
+  background: #f8fafc;
+  border-block-start: 1px solid #aebdd1;
+}
+
+[data-variant="precision"] .journal-head {
+  background: #f0f4f9;
+}
+
+[data-variant="precision"] .event-table thead {
+  background: #e5ecf5;
+}
+
+[data-variant="precision"] .event-row:nth-child(even):not(:hover):not([aria-selected="true"]) {
+  background: #eff3f9;
+}
+
+[data-variant="precision"] .journal-foot,
+[data-variant="precision"] .statusbar {
+  background: #e7edf5;
+  color: #40546b;
+}
+
+@media (min-width: 1001px) {
+  [data-variant="precision"] .workspace {
+    grid-template-columns: var(--rail-w) var(--inspector-w) minmax(0, 1fr);
+    grid-template-areas:
+      "rail inspector stage"
+      "rail inspector journal";
+  }
+
+  [data-variant="precision"] .inspector {
+    border-inline-start: 0;
+    border-inline-end: 1px solid #aebdd1;
+  }
+
+  [data-variant="precision"] .transport {
+    display: contents;
+  }
+
+  [data-variant="precision"] .annotation-tools {
+    order: 1;
+    min-height: 36px;
+    background: #e4ecf8;
+    border-block-end: 1px solid #acbfd6;
+    padding-inline: clamp(10px, 1.7vw, 24px);
+  }
+
+  [data-variant="precision"] .viewport-shell {
+    order: 2;
+  }
+
+  [data-variant="precision"] .transport-main {
+    order: 3;
+    background: #f7f9fc;
+    border-block-start: 1px solid #adbcd0;
+  }
+
+  [data-variant="precision"] .inspector-resize {
+    right: -3px;
+    left: auto;
+  }
+
+  [data-variant="precision"] .app.inspector-closed .workspace {
+    grid-template-columns: var(--rail-w) 0 minmax(0, 1fr);
+  }
+}

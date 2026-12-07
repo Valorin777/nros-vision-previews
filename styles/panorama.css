@@ -1,0 +1,154 @@
+/* Panorama uses a continuous monitoring surface with the source frame at its centre. */
+body[data-variant="panorama"] {
+  color-scheme: dark;
+  --bg: #0b121d;
+  --surface: #111d2a;
+  --elevated: #192b3a;
+  --line: #2a4052;
+  --soft-line: #203443;
+  --text: #edf5f9;
+  --muted: #9cb1c2;
+  --accent: #73cfeb;
+  --accent-text: #071824;
+  --accent-soft: #1b384a;
+  --well: #080e17;
+  --good: #77dcbb;
+  --warn: #f9cb83;
+  --bad: #ffa5a1;
+  --rail-w: 58px;
+  --inspector-w: 312px;
+  --journal-h: clamp(145px, 18.4vh, 184px);
+  --header-h: 56px;
+}
+
+[data-variant="panorama"] .topbar {
+  background: #0e1926;
+  border-block-end-color: #365367;
+}
+
+[data-variant="panorama"] .brand {
+  letter-spacing: -.025em;
+}
+
+[data-variant="panorama"] .workspace-name {
+  color: #b7cbd7;
+}
+
+[data-variant="panorama"] .top-source {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #101f2d;
+}
+
+[data-variant="panorama"] .rail {
+  background: #0d1824;
+}
+
+[data-variant="panorama"] .rail-button[aria-current]:not([aria-current="false"]),
+[data-variant="panorama"] .rail-button[aria-pressed="true"],
+[data-variant="panorama"] .rail-button.active {
+  color: var(--accent);
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+[data-variant="panorama"] .stage {
+  background: #0b1521;
+}
+
+[data-variant="panorama"] .stage-head {
+  padding-inline: clamp(16px, 2.2vw, 36px);
+  padding-block: 12px 9px;
+}
+
+[data-variant="panorama"] .stage-head :is(h1, h2) {
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+[data-variant="panorama"] .metrics {
+  margin-inline: clamp(16px, 2.2vw, 36px);
+  padding-inline: 0;
+  background: transparent;
+  border-block: 1px solid var(--soft-line);
+}
+
+[data-variant="panorama"] .viewport-shell {
+  background: var(--well);
+  border-block-end: 1px solid #233d50;
+}
+
+[data-variant="panorama"] .viewport-badges > *,
+[data-variant="panorama"] .viewport-coordinates {
+  color: #dcecf4;
+  background: #0a1623;
+  border-color: #37576b;
+}
+
+[data-variant="panorama"] .transport {
+  background: #0f1d2b;
+  border-block-start-color: #293d4d;
+}
+
+[data-variant="panorama"] .inspector {
+  background: #101c29;
+}
+
+[data-variant="panorama"] .inspector-head {
+  min-height: 54px;
+  border-block-end: 1px solid var(--soft-line);
+}
+
+[data-variant="panorama"] .inspector-tabs button[aria-selected="true"],
+[data-variant="panorama"] .inspector-tabs button[aria-pressed="true"],
+[data-variant="panorama"] .inspector-tabs button.active {
+  color: var(--accent);
+  background: #153042;
+}
+
+[data-variant="panorama"] .journal {
+  background: #0d1a26;
+  border-block-start: 1px solid #345365;
+}
+
+[data-variant="panorama"] .journal-head {
+  min-height: 39px;
+  border-block-end-color: var(--soft-line);
+}
+
+[data-variant="panorama"] .event-row {
+  --line: #253949;
+}
+
+[data-variant="panorama"] .event-table :is(th, td) {
+  height: 25px;
+  padding-block: 3px;
+}
+
+[data-variant="panorama"] .journal-foot,
+[data-variant="panorama"] .statusbar {
+  background: #0c1520;
+  color: #98afbf;
+}
+
+@media (min-width: 1001px) {
+  [data-variant="panorama"] .workspace {
+    grid-template-areas:
+      "rail stage inspector"
+      "rail journal inspector";
+  }
+
+  [data-variant="panorama"] .inspector {
+    border-block-start: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  [data-variant="panorama"] .stage-head {
+    padding-inline: 12px;
+  }
+
+  [data-variant="panorama"] .metrics {
+    margin-inline: 12px;
+  }
+}

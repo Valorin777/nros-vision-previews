@@ -1,0 +1,347 @@
+.inspect-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0 0 14px;
+}
+
+.inspect-heading h3,
+.inspect-empty h3 {
+  margin: 3px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.inspect-heading .panel-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.inspect-heading .tag {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.inspect-details {
+  margin: 0;
+  border-top: 1px solid var(--soft-line);
+}
+
+.inspect-details > div {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  gap: 12px;
+  align-items: baseline;
+  min-height: 30px;
+  padding-block: 7px;
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.inspect-details dt {
+  color: var(--muted);
+}
+
+.inspect-details dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.inspect-note,
+.inspect-empty p,
+.inspect-import p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.inspect-empty {
+  display: grid;
+  gap: 8px;
+}
+
+.inspect-empty > svg {
+  color: var(--accent-text);
+}
+
+.inspect-import,
+.inspect-delete {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.inspect-delete .button {
+  color: var(--bad);
+}
+
+.inspect-object-list,
+.inspect-event-list {
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.inspect-object,
+.inspect-event {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-top: 1px solid var(--soft-line);
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inspect-object {
+  grid-template-columns: 26px minmax(0, 1fr) minmax(38px, 30%);
+  min-height: 52px;
+  padding: 6px 6px 6px 4px;
+}
+
+.inspect-object:hover,
+.inspect-event:hover {
+  background-color: var(--elevated);
+}
+
+.inspect-object[aria-pressed="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.inspect-object .object-symbol {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: var(--object-color);
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.inspect-object .object-symbol svg {
+  width: 14px;
+  height: 14px;
+}
+
+.inspect-object-name,
+.inspect-object-value {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inspect-object-name strong,
+.inspect-object-value b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inspect-object-name small,
+.inspect-object-value small {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.inspect-object-value {
+  text-align: right;
+}
+
+.inspect-object-detail {
+  padding: 14px 4px 16px;
+}
+
+.inspect-event {
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-height: 48px;
+  padding: 6px 4px;
+}
+
+.inspect-event strong {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.inspect-level {
+  color: var(--accent-text);
+  border: 1px solid currentColor;
+  padding: 3px 6px;
+  font-size: 10px;
+  line-height: 1.1;
+  align-self: flex-start;
+}
+
+.inspect-event .inspect-level {
+  justify-self: start;
+  align-self: center;
+}
+
+.inspect-level[data-level="success"] { color: var(--good); }
+.inspect-level[data-level="warn"] { color: var(--warn); }
+.inspect-level[data-level="error"] { color: var(--bad); }
+
+.inspect-event-code {
+  margin: 0 0 12px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  color: var(--accent-text);
+  background: var(--well);
+  font-size: 11px;
+}
+
+.inspect-event-detail {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.inspect-layer-list {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--soft-line);
+}
+
+.inspect-layer-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.layer-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding-inline: 3px;
+}
+
+.layer-name i {
+  flex: 0 0 5px;
+  height: 12px;
+  background-color: var(--layer-color);
+}
+
+.layer-name strong {
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.layer-actions {
+  display: flex;
+  gap: 1px;
+}
+
+.layer-actions .icon-button {
+  width: 24px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.layer-actions svg {
+  width: 13px;
+  height: 13px;
+}
+
+.layer-actions :is([data-action="layer-visible"], [data-action="layer-lock"])[aria-pressed="false"] {
+  opacity: .68;
+}
+
+.inspect-form,
+.joint-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inspect-form {
+  margin-top: 12px;
+}
+
+.inspect-field {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.inspect-field :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: 31px;
+  padding: 3px 6px;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.inspect-field input[type="color"] {
+  cursor: pointer;
+}
+
+.inspect-check {
+  grid-column: 1 / -1;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  min-height: 24px;
+}
+
+.inspect-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.inspect-joints {
+  margin-top: 12px;
+  border-block: 1px solid var(--soft-line);
+}
+
+.inspect-joints summary {
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.joint {
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--soft-line);
+}
+
+.joint h4 {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.joint-fields .inspect-field:last-child {
+  grid-column: 1 / -1;
+}

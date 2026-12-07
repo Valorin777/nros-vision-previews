@@ -1,0 +1,229 @@
+body[data-variant="review"] {
+  --bg: #1b1a18;
+  --surface: #262420;
+  --elevated: #36322c;
+  --line: #51493c;
+  --soft-line: #39342d;
+  --text: #f2ede4;
+  --muted: #c2b9aa;
+  --accent: #cb9550;
+  --accent-text: #20170d;
+  --accent-ink: #f4c783;
+  --accent-soft: #493622;
+  --well: #12110f;
+  --good: #a5cc97;
+  --warn: #f3bf73;
+  --bad: #f6a195;
+  --rail-w: 56px;
+  --inspector-w: 304px;
+  --journal-h: clamp(244px, 32vh, 324px);
+  --header-h: 56px;
+}
+
+[data-variant="review"] .topbar {
+  background-color: #211e19;
+  border-bottom-color: #544737;
+}
+
+[data-variant="review"] .brand {
+  letter-spacing: -0.025em;
+}
+
+[data-variant="review"] .workspace-name {
+  color: var(--accent-ink);
+}
+
+[data-variant="review"] :is(.source-code, .inspect-event-code, .inspect-empty > svg, .inspect-level[data-level="info"]) {
+  color: var(--accent-ink);
+}
+
+[data-variant="review"] .rail {
+  background: #211e19;
+}
+
+[data-variant="review"] .rail-button:is([aria-current="true"], [aria-pressed="true"], .active) {
+  background: #3a2f21;
+  box-shadow: inset 3px 0 var(--accent);
+  color: var(--accent-ink);
+}
+
+[data-variant="review"] .stage {
+  background: var(--well);
+}
+
+[data-variant="review"] .stage-head {
+  min-height: 56px;
+  padding-inline: 24px;
+  background: #1e1c18;
+}
+
+[data-variant="review"] .stage-title {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+[data-variant="review"] .stage-kicker {
+  color: #d3b590;
+}
+
+[data-variant="review"] .metrics {
+  order: 2;
+  min-height: 34px;
+  background: #211e19;
+  border-top: 1px solid var(--soft-line);
+  border-bottom: 0;
+  padding-inline: 24px;
+}
+
+[data-variant="review"] .transport {
+  order: 3;
+  color: #efe3d2;
+  background: #282219;
+  border-top-color: #514330;
+}
+
+[data-variant="review"] .viewport-shell {
+  background-color: var(--well);
+}
+
+[data-variant="review"] .viewport-badges :is(.view-label, .view-frame) {
+  background-color: #211c15;
+  border-color: #6b5538;
+  color: #f6d2a4;
+}
+
+[data-variant="review"] .inspector {
+  background: #24211d;
+}
+
+[data-variant="review"] .inspector-head {
+  min-height: 56px;
+  padding-inline: 18px;
+  background: #2a251e;
+}
+
+[data-variant="review"] .inspector-tabs {
+  background: #241f18;
+}
+
+[data-variant="review"] .inspector-tabs :is([aria-selected="true"], .active) {
+  color: var(--accent-ink);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+[data-variant="review"] .inspector-body {
+  padding-inline: 18px;
+}
+
+[data-variant="review"] .inspector .panel-label {
+  color: #d7b890;
+}
+
+[data-variant="review"] .journal {
+  border-top: 2px solid #9a703d;
+  background: #252019;
+}
+
+[data-variant="review"] .journal-head {
+  min-height: 44px;
+  padding-inline: 24px;
+  background: #30271d;
+}
+
+[data-variant="review"] .journal-head :is(h2, h3) {
+  font-size: 15px;
+  color: #fae3c3;
+}
+
+[data-variant="review"] .journal-controls {
+  background: #2a231b;
+}
+
+[data-variant="review"] .journal-body {
+  background: #252019;
+}
+
+[data-variant="review"] .event-table th {
+  color: #ddc5a7;
+  background: #2d251c;
+}
+
+[data-variant="review"] .event-row {
+  background-color: #252019;
+}
+
+[data-variant="review"] .event-row:nth-child(even) {
+  background-color: #282118;
+}
+
+[data-variant="review"] .event-row:is(:hover, [data-selected="true"]) {
+  background: #382b1e;
+}
+
+[data-variant="review"] .event-row[data-selected="true"] .cell-time {
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+[data-variant="review"] .event-table .cell-time {
+  color: #e6bc89;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-variant="review"] .event-table .cell-event {
+  color: #f2e7d8;
+}
+
+[data-variant="review"] .journal-foot,
+[data-variant="review"] .statusbar {
+  background: #211d17;
+}
+
+@media (min-width: 761px) {
+  [data-variant="review"] .workspace {
+    grid-template-columns: var(--rail-w) var(--inspector-w) minmax(0, 1fr);
+    grid-template-areas:
+      "rail inspector stage"
+      "rail inspector journal";
+  }
+
+  [data-variant="review"].app.inspector-closed .workspace,
+  [data-variant="review"] .app.inspector-closed .workspace {
+    grid-template-columns: var(--rail-w) 0 minmax(0, 1fr);
+  }
+
+  [data-variant="review"] .inspector {
+    border-left: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  [data-variant="review"] .inspector-resize {
+    left: auto;
+    right: -3px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  body[data-variant="review"] {
+    --inspector-w: 270px;
+  }
+}
+
+[data-variant="review"] .journal-closed .journal-head {
+  min-height: 40px;
+}
+
+@media (max-width: 760px) {
+  [data-variant="review"] .stage-head,
+  [data-variant="review"] .metrics,
+  [data-variant="review"] .journal-head {
+    padding-inline: 12px;
+  }
+
+  [data-variant="review"] .journal-head {
+    padding-inline: 8px;
+  }
+
+  [data-variant="review"] .rail-button[aria-current="true"] {
+    box-shadow: none;
+  }
+}
