@@ -28,7 +28,8 @@ function dimensions(media) {
 
 function overview(state) {
   const media = state.media
-  const origin = { demo: 'Синтетический демо-кадр', image: 'Локальное изображение', video: 'Локальное видео' }
+  const origin = state.editorOnly ? {demo:'Изображение',image:'Изображение',video:'Видео'} :
+    {demo:'Синтетический демо-кадр',image:'Локальное изображение',video:'Локальное видео'}
   return details([
     ['Источник', media?.name], ['Тип источника', origin[media?.kind] ?? 'Кадр отсутствует'],
     ['Разрешение', dimensions(media)], ['Рамки объектов', state.items.filter(item => item.type === 'box').length],
@@ -56,23 +57,12 @@ export function dialogContent(type, state) {
     case 'export':
       return { title: 'Экспорт', html: '<p>В PNG попадут кадр и видимые слои. Координаты в YOLO TXT нормализованы к размерам исходного кадра.</p>' +
         commands(exportActions.map(([action, label]) => ['export-' + action, 'download', label])) }
-    case 'sources': {
-      const connected = state.media?.kind === 'camera'
-      return { title: 'Источники мониторинга', html:
-        '<div class="monitor-source-list">' +
-        '<section><strong>CAM-04 / Упаковочная линия</strong><p>Демонстрационная архивная запись с размеченными объектами и событиями.</p>' +
-        commands([['demo','record','Открыть архив']]) + '</section>' +
-        '<section><strong>Камера устройства</strong><p>Поток отображается в браузере. Для просмотра разрешите доступ к камере.</p>' +
-        commands([connected ? ['stop-camera','close','Отключить камеру'] : ['camera','camera','Включить камеру']]) + '</section>' +
-        '<section><strong>Локальный файл</strong><p>Откройте видеозапись или отдельный кадр для просмотра и разметки.</p>' +
-        commands([['load','folder','Открыть файл']]) + '</section></div>' }
-    }
     case 'settings':
       return { title: 'Настройки рабочей области', html: commands([
         ['rail', 'expand', 'Навигация'], ['inspector', 'panel', 'Инспектор'],
-        ['journal', 'journal', 'Журнал'], ['demo', 'camera', 'Демо-кадр'],
+        ['journal', 'journal', 'Журнал'], ['demo', 'camera', state.editorOnly ? 'Упаковочная линия' : 'Демо-кадр'],
       ]) + '<h3>Горячие клавиши</h3>' + details([
-        ['Режим разметки', '⌘ / Ctrl + Shift + E'], ['Отменить', '⌘ / Ctrl + Z'], ['Повторить', '⌘ / Ctrl + Shift + Z'],
+        ...(state.editorOnly ? [] : [['Режим разметки', '⌘ / Ctrl + Shift + E']]), ['Отменить', '⌘ / Ctrl + Z'], ['Повторить', '⌘ / Ctrl + Shift + Z'],
         ['Выбор / перемещение кадра', 'V / H'], ['Рамка / точка / поза', 'B / K / P'],
         ['Масштаб', 'Колесо или трекпад'],
       ]) }

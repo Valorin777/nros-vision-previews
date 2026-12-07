@@ -3,8 +3,8 @@ import { icon } from './icons.js'
 import { button, iconButton } from './shell.js'
 
 const EMPTY = '—'
-const kinds = { demo: 'Демо', image: 'Локальный кадр', video: 'Локальное видео', camera:'Камера устройства', empty: 'Пусто' }
-const origins = { demo: 'Демо', manual: 'Вручную', import: 'Импорт', local: 'Браузер' }
+const kinds = { demo: 'Демо', image: 'Локальный кадр', video: 'Локальное видео', empty: 'Пусто' }
+const origins = { demo: 'Демо', manual: 'Вручную', import: 'Импорт', local: 'Браузер', editor:'Редактор', source:'Файл' }
 const objectKinds = {
   box: 'Рамка', pose: 'Поза', keypoint: 'Точка', link: 'Связь', polygon: 'Зона',
   segment: 'Сегментация', line: 'Линия', vector: 'Вектор', ray: 'Луч', heat: 'Тепловая карта', marker: 'Метка',
@@ -36,16 +36,15 @@ function tag(text) {
   return '<span class="tag">' + e(text) + '</span>'
 }
 
-function camera(media) {
+function camera(media, editorOnly) {
   if (!isMedia(media)) return '<div class="inspect-empty">' + icon('camera') + '<h3>Кадр отсутствует</h3><p>Откройте изображение или видео, чтобы посмотреть свойства источника.</p>' + button('load','folder','Открыть файл') + '</div>'
   const resolution = media.width && media.height ? media.width + ' × ' + media.height + ' px' : EMPTY
-  const status = media.kind === 'demo' ? 'Архив' : media.kind === 'camera' ? 'Поток устройства' : 'Открыт локально'
-  return infoHeading('Источник', media.name, tag(kinds[media.kind])) + details([
+  const status = editorOnly ? 'Открыт' : media.kind === 'demo' ? 'Архив' : 'Открыт локально'
+  return infoHeading('Источник', media.name, tag(editorOnly ? (media.kind === 'video' ? 'Видео' : 'Изображение') : kinds[media.kind])) + details([
     ['Источник', media.id, true], ['Состояние', status], ['Разрешение', resolution, true],
-    ...(media.kind === 'camera' ? [] : [['Файл', fileName(media.file), true], ['Формат', media.mime, true]]),
+    ['Файл', fileName(media.file), true], ['Формат', media.mime, true],
     ...(media.kind === 'video' ? [['Кодек', media.codec, true]] : []),
-    ...(['video','demo','camera'].includes(media.kind) ? [['Частота кадров', Number.isFinite(media.fps) ? media.fps + ' кадр/с' : EMPTY, true]] : []),
-    ...(Number.isFinite(media.duration) ? [['Длительность', media.duration.toFixed(2) + ' с', true]] : []),
+    ...(media.kind === 'video' || media.kind === 'demo' ? [['Частота кадров', Number.isFinite(media.fps) ? media.fps + ' кадр/с' : EMPTY, true]] : []),
   ])
 }
 
@@ -64,12 +63,12 @@ function objectColor(item) {
   return isColor(item.color) ? item.color : swatches[item.type] ?? '#8d8d8d'
 }
 
-function objectRow(item, picked) {
+function objectRow(item, picked, editorOnly) {
   const confidence = Number.isFinite(item.confidence) ? item.confidence.toFixed(2) : EMPTY
   return '<button class="inspect-object" type="button" data-action="select-item" data-id="' + e(item.id) + '" aria-pressed="' + picked + '">' +
     '<span class="object-symbol" style="--object-color:' + objectColor(item) + '">' + icon(symbols[item.type] ?? 'fit') + '</span>' +
-    '<span class="inspect-object-name"><strong>' + e(item.label ?? description(item)) + '</strong><small>' + e(description(item)) + ' · ' + e(origins[item.source] ?? item.source) + '</small></span>' +
-    '<span class="inspect-object-value mono"><b>' + e(confidence) + '</b><small>' + e(identity(item)) + '</small></span></button>'
+    '<span class="inspect-object-name"><strong>' + e(item.label ?? description(item)) + '</strong><small>' + e(description(item)) + (editorOnly ? '' : ' · ' + e(origins[item.source] ?? item.source)) + '</small></span>' +
+    '<span class="inspect-object-value mono">' + (confidence === EMPTY ? '' : '<b>' + e(confidence) + '</b>') + '<small>' + e(identity(item)) + '</small></span></button>'
 }
 
 function field(label, property, value, type, rules = '') {
@@ -141,7 +140,7 @@ function objectDetails(item, state, relatedPose) {
   const points = item.type === 'pose' ? item.points : relatedPose?.points
   const visible = points?.filter(point => point && point.visibility !== 0).length
   const technical = details([
-    ['Тип', description(item)], ['Происхождение', origins[item.source] ?? item.source],
+    ['Тип', description(item)], ...(state.editorOnly ? [] : [['Происхождение', origins[item.source] ?? item.source]]),
     ['ID', item.id, true],
     ...(extents ? [['X / Y', numberText(item.x) + ' / ' + numberText(item.y), true]] : []),
     ...(Number.isFinite(item.w) ? [['Ширина × высота', numberText(item.w) + ' × ' + numberText(item.h) + ' px', true]] : []),
@@ -162,7 +161,7 @@ function detections(state) {
   const detail = item ? objectDetails(item, state, pose) : ''
   const inlineDetail = item && objects.some(object => object.id === item.id)
   const summary = objects.length ? '<div class="inspect-object-list">' + objects.map(object =>
-    objectRow(object, selected.includes(object.id)) + (object.id === item?.id ? detail : '')
+    objectRow(object, selected.includes(object.id),state.editorOnly) + (object.id === item?.id ? detail : '')
   ).join('') + '</div>' :
     '<p class="inspect-note">В этом кадре пока нет объектов.</p>'
   const deletion = state.mode === 'annotate' && selected.length > 1 ? button('delete','close','Удалить выделенное') : ''
@@ -207,7 +206,7 @@ function layers(state) {
 }
 
 export function renderInspector(state) {
-  if (state.tab === 'camera') return camera(state.media)
+  if (state.tab === 'camera') return camera(state.media,state.editorOnly)
   if (state.tab === 'models') return models(state)
   if (state.tab === 'events') return events(state)
   if (state.tab === 'layers') return layers(state)
