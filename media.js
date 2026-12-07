@@ -257,3 +257,33 @@ export async function restoreLocalMedia(workspace = 'default') {
   const {record, parts} = restored;
   return new File(parts, record.name, {type: record.type, lastModified: record.lastModified});
 }
+
+export async function openDemoReplay(replay) {
+  const sources = [
+    {file: replay.file, mime:'video/webm', codec:'video/webm; codecs="vp9"'},
+    ...(replay.fallbackFile ? [{file: replay.fallbackFile, mime:'video/mp4', codec:'video/mp4; codecs="avc1.42E01E"'}] : []),
+  ];
+  for (const {file, mime, codec} of sources) {
+    const video = document.createElement('video');
+    if (!video.canPlayType(codec)) continue;
+    video.preload = 'auto';
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.crossOrigin = 'anonymous';
+    function dispose() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    try {
+      await waitForFrame(video, assetURL(file), 'video');
+      checkFrame(video.videoWidth, video.videoHeight);
+      const info = {...demoFrame, replay:true, file, mime, width:video.videoWidth, height:video.videoHeight, duration:video.duration, fps:replay.fps};
+      return {drawable:video, info, dispose};
+    } catch {
+      dispose();
+    }
+  }
+  throw new Error('Видеозапись недоступна в этом браузере');
+}

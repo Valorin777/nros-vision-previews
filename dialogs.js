@@ -56,6 +56,17 @@ export function dialogContent(type, state) {
     case 'export':
       return { title: 'Экспорт', html: '<p>В PNG попадут кадр и видимые слои. Координаты в YOLO TXT нормализованы к размерам исходного кадра.</p>' +
         commands(exportActions.map(([action, label]) => ['export-' + action, 'download', label])) }
+    case 'sources': {
+      const connected = state.media?.kind === 'camera'
+      return { title: 'Источники мониторинга', html:
+        '<div class="monitor-source-list">' +
+        '<section><strong>CAM-04 / Упаковочная линия</strong><p>Демонстрационная архивная запись с размеченными объектами и событиями.</p>' +
+        commands([['demo','record','Открыть архив']]) + '</section>' +
+        '<section><strong>Камера устройства</strong><p>Поток отображается в браузере. Для просмотра разрешите доступ к камере.</p>' +
+        commands([connected ? ['stop-camera','close','Отключить камеру'] : ['camera','camera','Включить камеру']]) + '</section>' +
+        '<section><strong>Локальный файл</strong><p>Откройте видеозапись или отдельный кадр для просмотра и разметки.</p>' +
+        commands([['load','folder','Открыть файл']]) + '</section></div>' }
+    }
     case 'settings':
       return { title: 'Настройки рабочей области', html: commands([
         ['rail', 'expand', 'Навигация'], ['inspector', 'panel', 'Инспектор'],

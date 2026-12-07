@@ -3,7 +3,7 @@ import { icon } from './icons.js'
 import { button, iconButton } from './shell.js'
 
 const EMPTY = '—'
-const kinds = { demo: 'Демо', image: 'Локальный кадр', video: 'Локальное видео', empty: 'Пусто' }
+const kinds = { demo: 'Демо', image: 'Локальный кадр', video: 'Локальное видео', camera:'Камера устройства', empty: 'Пусто' }
 const origins = { demo: 'Демо', manual: 'Вручную', import: 'Импорт', local: 'Браузер' }
 const objectKinds = {
   box: 'Рамка', pose: 'Поза', keypoint: 'Точка', link: 'Связь', polygon: 'Зона',
@@ -39,12 +39,13 @@ function tag(text) {
 function camera(media) {
   if (!isMedia(media)) return '<div class="inspect-empty">' + icon('camera') + '<h3>Кадр отсутствует</h3><p>Откройте изображение или видео, чтобы посмотреть свойства источника.</p>' + button('load','folder','Открыть файл') + '</div>'
   const resolution = media.width && media.height ? media.width + ' × ' + media.height + ' px' : EMPTY
-  const status = media.kind === 'demo' ? 'Архив' : 'Открыт локально'
+  const status = media.kind === 'demo' ? 'Архив' : media.kind === 'camera' ? 'Поток устройства' : 'Открыт локально'
   return infoHeading('Источник', media.name, tag(kinds[media.kind])) + details([
     ['Источник', media.id, true], ['Состояние', status], ['Разрешение', resolution, true],
-    ['Файл', fileName(media.file), true], ['Формат', media.mime, true],
+    ...(media.kind === 'camera' ? [] : [['Файл', fileName(media.file), true], ['Формат', media.mime, true]]),
     ...(media.kind === 'video' ? [['Кодек', media.codec, true]] : []),
-    ...(media.kind === 'video' || media.kind === 'demo' ? [['Частота кадров', Number.isFinite(media.fps) ? media.fps + ' кадр/с' : EMPTY, true]] : []),
+    ...(['video','demo','camera'].includes(media.kind) ? [['Частота кадров', Number.isFinite(media.fps) ? media.fps + ' кадр/с' : EMPTY, true]] : []),
+    ...(Number.isFinite(media.duration) ? [['Длительность', media.duration.toFixed(2) + ' с', true]] : []),
   ])
 }
 
